@@ -1,0 +1,14 @@
+{
+  "_comment": "Example Claude Desktop MCP config. Add this under 'mcpServers'. Replace the agent id/secret with values from `agentvault agent add`, and set your vault passphrase.",
+  "mcpServers": {
+    "agentvault": {
+      "command": "node",
+      "args": ["/absolute/path/to/agentvault/dist/cli.js", "server"],
+      "env": {
+        "AGENTVAULT_AGENT_ID": "ag_xxxxxxxx",
+        "AGENTVAULT_AGENT_SECRET": "your-agent-secret",
+        "AGENTVAULT_PASSPHRASE": "your-vault-passphrase"
+      }
+    }
+  }
+}

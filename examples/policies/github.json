@@ -1,0 +1,37 @@
+{
+  "default_rule": "deny",
+  "rules": [
+    {
+      "priority": 1,
+      "action_pattern": "*",
+      "resource_pattern": ".env*",
+      "decision": "deny",
+      "description": "Never allow access to .env files"
+    },
+    {
+      "priority": 2,
+      "action_pattern": "*",
+      "resource_pattern": "README.md",
+      "decision": "deny",
+      "description": "Block README edits"
+    },
+    {
+      "priority": 3,
+      "action_pattern": "read_file",
+      "decision": "allow",
+      "description": "Reading other files is allowed"
+    },
+    {
+      "priority": 4,
+      "action_pattern": "push_commit",
+      "decision": "require_approval",
+      "description": "Commits require human approval"
+    },
+    {
+      "priority": 5,
+      "action_pattern": "edit_file",
+      "decision": "require_approval",
+      "description": "File edits require human approval"
+    }
+  ]
+}
